@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<title>Ultra Fitness</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0b0d12;--card:#151922;--card2:#1b2030;--line:#262c3d;--tx:#f2f4f8;--mut:#98a2b8;--acc:#ff4d1a;--acc2:#ffb020;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--blue:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.narrow{max-width:520px}
+.top{position:sticky;top:0;z-index:30;background:rgba(11,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;cursor:pointer;background:none;border:0;color:var(--tx);font-size:15px;padding:0}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-weight:900}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav .lnk{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;padding:8px 10px;border-radius:8px}
+.nav .lnk:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#3a4260}
+.btn.pri{background:linear-gradient(135deg,var(--acc),#ff7a1a);border-color:transparent;color:#fff}
+.btn.ok{background:var(--ok);border-color:transparent;color:#04130a}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn.block{width:100%}
+.hero{background:radial-gradient(900px 400px at 15% 0,rgba(255,77,26,.22),transparent 60%),radial-gradient(700px 400px at 100% 100%,rgba(255,176,32,.12),transparent 60%);padding:46px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:900;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--mut);font-size:17px;max-width:520px;margin:14px 0 20px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:110px}
+.stat b{display:block;font-size:20px;color:var(--acc2)}
+.stat span{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:19px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+label{display:block;font-size:12px;color:var(--mut);margin:0 0 4px;font-weight:600}
+input,select,textarea{width:100%;background:#0f131b;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;min-width:0}
+input:focus,select:focus{outline:2px solid rgba(255,77,26,.5);border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{margin-bottom:10px}
+.total{background:rgba(255,77,26,.1);border:1px dashed rgba(255,77,26,.5);border-radius:10px;padding:10px 12px;font-size:13px;margin:4px 0 12px;color:#ffd7c9}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.check input{width:auto}
+section{padding:46px 0}
+.sec-h{margin-bottom:22px}
+.sec-h h2{font-size:clamp(24px,4vw,34px);font-weight:800}
+.sec-h p{color:var(--mut);margin:6px 0 0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.plan{position:relative;display:flex;flex-direction:column;gap:6px}
+.plan.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.plan .tag{position:absolute;top:-11px;right:14px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
+.plan .price{font-size:32px;font-weight:900}
+.plan .per{color:var(--mut);font-size:13px}
+.plan ul{margin:8px 0 14px;padding-left:18px;color:var(--mut);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.feat .ic{font-size:26px}
+.feat h3{font-size:17px;margin:6px 0 4px}
+.feat p{margin:0;color:var(--mut);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.foot{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot button{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.b-Active{background:rgba(34,197,94,.15);color:var(--ok)}
+.b-Expired{background:rgba(239,68,68,.15);color:var(--bad)}
+.b-New{background:rgba(56,189,248,.15);color:var(--blue)}
+.b-Frozen{background:rgba(152,162,184,.18);color:var(--mut)}
+.b-Paid{background:rgba(34,197,94,.15);color:var(--ok)}
+.b-Pending{background:rgba(245,158,11,.15);color:var(--warn)}
+.mcard{background:linear-gradient(135deg,#1c2540,#2a1a14);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.mcard small{color:var(--mut);letter-spacing:.08em;font-size:11px}
+.mcard h2{font-size:24px;margin:4px 0 2px}
+.mcard .badge{position:absolute;top:20px;right:20px}
+.big{font-size:54px;font-weight:900;color:var(--acc2);line-height:1;margin:18px 0 2px}
+.big.t{font-size:30px}
+.big.red{color:var(--bad)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.g3 div span{display:block;color:var(--mut);font-size:11px}
+.g3 div b{font-size:14px}
+.stack>*+*{margin-top:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.06em;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td small{display:block;color:var(--mut);font-size:12px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;color:var(--tx);font:inherit;cursor:pointer}
+.box.static{cursor:default}
+.box.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.box span{display:block;color:var(--mut);font-size:12px}
+.box b{font-size:24px}
+.admin{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0 14px}
+.bar h2{font-size:22px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+pre.rep{white-space:pre-wrap;word-break:break-word;background:#0f131b;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
+.empty{text-align:center;padding:30px 10px;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:20px}
+.mod .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mod .mh h3{font-size:19px}
+.x{background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer;line-height:1}
+#toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);background:#fff;color:#111;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.ov{align-items:center;padding:20px}.mod{border-radius:18px}}
+@media(max-width:860px){.hero .wrap,.admin,.split{grid-template-columns:1fr}.hero{padding-top:28px}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.nav .lnk.hide{display:none}.big{font-size:46px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" id="hdr"></div></header>
+<main id="app"></main>
+<div id="modal"></div>
+<div id="toast"></div>
+<input type="file" id="rf" accept=".json,application/json" style="display:none">
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== CONFIG: edit gym details, plans and prices here ===== */
+  var CONFIG = {
+    gym: 'Ultra Fitness',
+    phone: '9779729323',
+    ownerPhone: '919779729323',
+    address: 'Near Kamdhenu Homes, Dhakoli, Zirakpur',
+    timings: 'Open 24 hours',
+    adminPin: '9872',
+    joiningFee: 500,
+    remindDaysBefore: 2,
+    expiringDays: 7,
+    plans: [
+      { id: 'M1', name: 'Monthly', days: 30, price: 1200 },
+      { id: 'Q1', name: 'Quarterly', days: 90, price: 3300, hot: true },
+      { id: 'H1', name: 'Half-yearly', days: 180, price: 6000 },
+      { id: 'Y1', name: 'Yearly', days: 365, price: 10000 }
+    ]
+  };
+
+  /* ===== storage (browser localStorage, safe fallback to memory) ===== */
+  var KEY = 'ultra_fitness_db_v1';
+  var DB = load();
+  var isAdmin = false;
+  var filter = 'all';
+  var query = '';
+  var pendingScroll = null;
+  var lastKey = null;
+  var toastTimer = null;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && Array.isArray(d.members) && Array.isArray(d.payments)) {
+          d.seq = Number(d.seq) || (d.members.length + d.payments.length + 1);
+          return d;
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return { members: [], payments: [], seq: 1 };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* ignore */ } }
+  try { isAdmin = sessionStorage.getItem('uf_admin') === '1'; } catch (e) { isAdmin = false; }
+  function remember(id) { try { localStorage.setItem('uf_me', id); } catch (e) { /* ignore */ } }
+  function remembered() { try { return localStorage.getItem('uf_me') || ''; } catch (e) { return ''; } }
+
+  /* ===== helpers ===== */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function today() { return iso(new Date()); }
+  function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
+  function diff(a, b) {
+    var x = parse(a), y = parse(b);
+    return Math.round((Date.UTC(y.getFullYear(), y.getMonth(), y.getDate()) - Date.UTC(x.getFullYear(), x.getMonth(), x.getDate())) / 86400000);
+  }
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fd(s) { if (!s) return '-'; var d = parse(s); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
+  function money(n) { return '\u20b9' + Number(n || 0).toLocaleString('en-IN'); }
+  function dd(n) { return n + (n === 1 ? ' day' : ' days'); }
+  function cleanPhone(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+    if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+    return d;
+  }
+  function validPhone(d) { return /^[6-9]\d{9}$/.test(d); }
+  function wa(phone, text) {
+    var p = String(phone).replace(/\D/g, '');
+    if (p.length === 10) p = '91' + p;
+    return 'https://wa.me/' + p + '?text=' + encodeURIComponent(text);
+  }
+  function planById(id) {
+    for (var i = 0; i < CONFIG.plans.length; i++) if (CONFIG.plans[i].id === id) return CONFIG.plans[i];
+    return CONFIG.plans[0];
+  }
+  function memberById(id) {
+    for (var i = 0; i < DB.members.length; i++) if (DB.members[i].id === id) return DB.members[i];
+    return null;
+  }
+  function findByPhone(ph) {
+    for (var i = 0; i < DB.members.length; i++) if (DB.members[i].phone === ph) return DB.members[i];
+    return null;
+  }
+  function paymentById(id) {
+    for (var i = 0; i < DB.payments.length; i++) if (DB.payments[i].id === id) return DB.payments[i];
+    return null;
+  }
+  function memberLink(m) { return location.href.split('#')[0].split('?')[0] + '#m=' + m.id; }
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.className = 'show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, 2800);
+  }
+
+  /* ===== member logic ===== */
+  function info(m) {
+    var paid = [], pend = [];
+    DB.payments.forEach(function (p) {
+      if (p.memberId !== m.id) return;
+      if (p.status === 'Paid') paid.push(p); else if (p.status === 'Pending') pend.push(p);
+    });
+    paid.sort(function (a, b) { return a.end < b.end ? -1 : a.end > b.end ? 1 : 0; });
+    var last = paid.length ? paid[paid.length - 1] : null;
+    var validTill = last ? last.end : null;
+    var daysLeft = validTill ? diff(today(), validTill) : null;
+    var status = m.frozen ? 'Frozen' : !validTill ? 'New' : daysLeft >= 0 ? 'Active' : 'Expired';
+    var due = 0;
+    pend.forEach(function (p) { due += p.amount; });
+    return {
+      paid: paid, pend: pend, last: last, validTill: validTill, daysLeft: daysLeft, status: status, due: due,
+      planName: last ? last.planName : (pend.length ? pend[0].planName : '-')
+    };
+  }
+  function dayText(i) {
+    if (i.status === 'Active') return i.daysLeft === 0 ? 'Last day today' : dd(i.daysLeft) + ' left';
+    if (i.status === 'Expired') return dd(-i.daysLeft) + ' ago';
+    if (i.status === 'New') return 'Payment pending';
+    return 'Reminders paused';
+  }
+  function newMember(d) {
+    var s = DB.seq++;
+    var m = { id: 'U' + (1000 + s), name: d.name, phone: d.phone, gender: d.gender, age: d.age, goal: d.goal, joined: d.joined || today(), frozen: false };
+    DB.members.push(m);
+    return m;
+  }
+  function newPayment(memberId, plan, wanted, amount) {
+    var s = DB.seq++;
+    var p = { id: 'P' + s, n: s, memberId: memberId, planId: plan.id, planName: plan.name, days: plan.days, amount: amount, wanted: wanted, start: '', end: '', status: 'Pending', mode: '', date: '' };
+    DB.payments.push(p);
+    return p;
+  }
+  function settle(p, mode, amount) {
+    var lastEnd = null;
+    DB.payments.forEach(function (q) {
+      if (q.memberId === p.memberId && q.status === 'Paid' && q.id !== p.id && (!lastEnd || q.end > lastEnd)) lastEnd = q.end;
+    });
+    var start = p.wanted || today();
+    if (lastEnd && addDays(lastEnd, 1) > start) start = addDays(lastEnd, 1);
+    p.start = start;
+    p.end = addDays(start, p.days - 1);
+    p.status = 'Paid';
+    p.mode = mode || 'Cash';
+    p.amount = amount;
+    p.date = today();
+  }
+
+  /* ===== WhatsApp message texts ===== */
+  function msgWelcome(m, p) {
+    return 'Welcome to ' + CONFIG.gym + ', ' + m.name + '! Plan: ' + p.planName + ', amount ' + money(p.amount) + '. Your membership page: ' + memberLink(m);
+  }
+  function msgReceipt(m, p) {
+    return 'Thank you ' + m.name + '! ' + money(p.amount) + ' received (' + p.mode + '). Your plan is valid till ' + fd(p.end) + '. Card: ' + memberLink(m);
+  }
+  function msgRemind(m) {
+    var i = info(m);
+    if (i.due > 0) return 'Hi ' + m.name + ', your ' + money(i.due) + ' payment is pending at ' + CONFIG.gym + '. Pay here: ' + memberLink(m);
+    if (i.status === 'Expired') return 'Hi ' + m.name + ', your plan ended on ' + fd(i.validTill) + '. We miss you at ' + CONFIG.gym + '! Restart here: ' + memberLink(m);
+    if (i.status === 'Active') return 'Hi ' + m.name + ', your ' + i.planName + ' plan at ' + CONFIG.gym + ' ends on ' + fd(i.validTill) + '. Do not break your streak - renew here: ' + memberLink(m);
+    return 'Hi ' + m.name + ', your membership card and payment page: ' + memberLink(m);
+  }
+
+  /* ===== stats and report ===== */
+  function allRows() {
+    return DB.members.map(function (m) { return { m: m, i: info(m) }; });
+  }
+  function stats() {
+    var s = { active: 0, expiring: 0, expired: 0, due: 0, fresh: 0, frozen: 0, dueAmt: 0, month: 0, day: 0 };
+    allRows().forEach(function (r) {
+      var i = r.i;
+      if (i.status === 'Active') { s.active++; if (i.daysLeft <= CONFIG.expiringDays) s.expiring++; }
+      if (i.status === 'Expired') s.expired++;
+      if (i.status === 'New') s.fresh++;
+      if (i.status === 'Frozen') s.frozen++;
+      if (i.due > 0) { s.due++; s.dueAmt += i.due; }
+    });
+    var mo = today().slice(0, 7), td = today();
+    DB.payments.forEach(function (p) {
+      if (p.status !== 'Paid') return;
+      if (p.date && p.date.slice(0, 7) === mo) s.month += p.amount;
+      if (p.date === td) s.day += p.amount;
+    });
+    return s;
+  }
+  function names(list) {
+    if (!list.length) return 'none';
+    var n = list.slice(0, 8).map(function (r) { return r.m.name; }).join(', ');
+    return n + (list.length > 8 ? ' +' + (list.length - 8) + ' more' : '');
+  }
+  function reportText() {
+    var s = stats(), rows = allRows();
+    var soon = rows.filter(function (r) { return r.i.status === 'Active' && r.i.daysLeft <= 3; });
+    var exp = rows.filter(function (r) { return r.i.status === 'Expired' && -r.i.daysLeft <= 7; });
+    var dueRows = rows.filter(function (r) { return r.i.due > 0; });
+    return 'Good morning! ' + CONFIG.gym + ' report - ' + fd(today()) +
+      '\nActive members: ' + s.active +
+      '\nExpiring in 3 days: ' + soon.length + ' (' + names(soon) + ')' +
+      '\nExpired this week: ' + exp.length + ' (' + names(exp) + ')' +
+      '\nPending payments: ' + dueRows.length + ' / ' + money(s.dueAmt) + ' (' + names(dueRows) + ')' +
+      '\nToday\'s collection: ' + money(s.day) +
+      '\nThis month: ' + money(s.month);
+  }
+
+  /* ===== routing ===== */
+  var cur = null;
+  function nav(h) {
+    cur = h;
+    try { location.hash = h; } catch (e) { /* ignore */ }
+    render();
+  }
+  function route() {
+    var h = cur !== null ? cur : (location.hash || '');
+    var mm = /^#m=(.+)$/.exec(h) || (cur === null ? /[?&]m=([^&#]+)/.exec(location.search || '') : null);
+    if (h === '#admin') return { t: 'admin', key: 'admin' };
+    if (mm) { var id = decodeURIComponent(mm[1]); return { t: 'member', id: id, key: 'm' + id }; }
+    return { t: 'home', key: 'home' };
+  }
+  function go(target) {
+    pendingScroll = target;
+    if (route().t === 'home') { scrollToPending(); } else { nav('#home'); }
+  }
+  function scrollToPending() {
+    if (!pendingScroll) return;
+    var el = document.getElementById(pendingScroll);
+    pendingScroll = null;
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ===== views ===== */
+  function renderHeader(r) {
+    var me = remembered();
+    var right = '';
+    if (r.t === 'home') {
+      right += '<button class="lnk hide" data-act="go" data-to="plans">Plans</button>' +
+        '<button class="lnk hide" data-act="go" data-to="contact">Contact</button>';
+      if (me && memberById(me)) right += '<a class="btn sm" href="#m=' + esc(me) + '">My plan</a>';
+      right += '<button class="btn sm pri" data-act="go" data-to="join">Join now</button>';
+    } else {
+      right += '<button class="btn sm" data-act="home">Home</button>';
+      if (r.t === 'admin' && isAdmin) right += '<button class="btn sm" data-act="logout">Logout</button>';
+    }
+    $('#hdr').innerHTML = '<button class="brand" data-act="home"><span class="logo">U</span>ULTRA FITNESS</button><div class="nav">' + right + '</div>';
+  }
+
+  function planOpts() {
+    return CONFIG.plans.map(function (p) {
+      return '<option value="' + esc(p.id) + '">' + esc(p.name) + ' - ' + money(p.price) + ' (' + p.days + ' days)</option>';
+    }).join('');
+  }
+
+  function joinForm(admin) {
+    return '<form data-form="' + (admin ? 'adminadd' : 'join') + '" autocomplete="off" novalidate>' +
+      '<div class="row2"><div class="fld"><label>Full name</label><input name="fname" required placeholder="Your name"></div>' +
+      '<div class="fld"><label>WhatsApp / mobile number</label><input name="fphone" inputmode="numeric" maxlength="14" placeholder="10-digit number"></div></div>' +
+      '<div class="row2"><div class="fld"><label>Gender</label><select name="fgender"><option>Male</option><option>Female</option><option>Other</option></select></div>' +
+      '<div class="fld"><label>Age</label><input name="fage" type="number" min="10" max="90" inputmode="numeric" placeholder="Optional"></div></div>' +
+      '<div class="row2"><div class="fld"><label>Goal</label><select name="fgoal"><option>Weight loss</option><option>Muscle gain</option><option>Strength</option><option>General fitness</option><option>Personal training</option></select></div>' +
+      '<div class="fld"><label>Start date</label><input name="fstart" type="date" value="' + today() + '"' + (admin ? '' : ' min="' + today() + '"') + '></div></div>' +
+      '<div class="fld"><label>Plan</label><select name="fplan" data-total="1">' + planOpts() + '</select></div>' +
+      (admin ? '<label class="check"><input type="checkbox" name="ffee" data-total="1" checked> Include joining fee (' + money(CONFIG.joiningFee) + ')</label>' +
+        '<div class="row2"><div class="fld"><label>Payment</label><select name="fstatus"><option>Paid</option><option>Pending</option></select></div>' +
+        '<div class="fld"><label>Mode</label><select name="fmode"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></div></div>' : '') +
+      '<div class="total" data-totalbox></div>' +
+      '<button class="btn pri block" type="button" data-act="submitForm">' + (admin ? 'Add member' : 'Join now \u2192') + '</button></form>';
+  }
+
+  function homeHtml() {
+    var plans = CONFIG.plans.map(function (p) {
+      var perMonth = Math.round(p.price / (p.days / 30));
+      return '<div class="card plan' + (p.hot ? ' hot' : '') + '">' + (p.hot ? '<span class="tag">Most popular</span>' : '') +
+        '<h3>' + esc(p.name) + '</h3><div class="price">' + money(p.price) + '</div>' +
+        '<div class="per">' + p.days + ' days \u2022 about ' + money(perMonth) + '/month</div>' +
+        '<ul><li>24/7 gym access</li><li>Cardio + strength floor</li><li>Renewal reminders on WhatsApp</li></ul>' +
+        '<button class="btn ' + (p.hot ? 'pri' : '') + ' block" data-act="pick" data-plan="' + esc(p.id) + '">Choose plan</button></div>';
+    }).join('');
+    return '<div class="hero"><div class="wrap"><div>' +
+      '<h1>Train harder.<br><span>Go Ultra.</span></h1>' +
+      '<p class="lead">Strength, cardio and personal training, open 24 hours. Join in two minutes and track your plan, days left and payments on your own page.</p>' +
+      '<div class="stats"><div class="stat"><b>24/7</b><span>Always open</span></div><div class="stat"><b>' + CONFIG.plans.length + '</b><span>Flexible plans</span></div><div class="stat"><b>WhatsApp</b><span>Renewal reminders</span></div></div></div>' +
+      '<div class="card" id="join"><h3>Join ' + esc(CONFIG.gym) + '</h3><p class="sub">Fill in your details. Pay at the gym or by UPI, then your membership starts.</p>' + joinForm(false) + '</div></div></div>' +
+      '<section id="plans"><div class="wrap"><div class="sec-h"><h2>Membership plans</h2><p>One-time joining fee of ' + money(CONFIG.joiningFee) + ' for new members.</p></div><div class="plans">' + plans + '</div></div></section>' +
+      '<section style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Never miss a renewal</h2></div><div class="feat">' +
+      '<div class="card"><div class="ic">\ud83d\udcf1</div><h3>Your own member page</h3><p>See days left, valid-till date and payment history anytime.</p></div>' +
+      '<div class="card"><div class="ic">\ud83d\udd14</div><h3>Reminders before expiry</h3><p>Get a WhatsApp nudge ' + CONFIG.remindDaysBefore + ' days before your plan ends.</p></div>' +
+      '<div class="card"><div class="ic">\ud83d\udd01</div><h3>Easy renewal</h3><p>Renew in one tap. New days start after your current plan, so no day is wasted.</p></div>' +
+      '<div class="card"><div class="ic">\ud83e\uddd8</div><h3>Freeze when away</h3><p>Going on a break? Ask us to freeze your membership.</p></div></div></div></section>' +
+      '<section style="padding-top:0"><div class="wrap split">' +
+      '<div class="card"><h3>Already a member?</h3><p class="sub">Enter your mobile number to open your plan page.</p>' +
+      '<form data-form="lookup" novalidate><div class="fld"><input name="fphone" inputmode="numeric" placeholder="10-digit mobile number"></div><button class="btn block" type="button" data-act="submitForm">Open my plan</button></form></div>' +
+      '<div class="card" id="contact"><h3>Visit or contact us</h3><p class="sub">' + esc(CONFIG.timings) + '</p>' +
+      '<p style="margin:0 0 6px">\ud83d\udccd ' + esc(CONFIG.address) + '</p><p style="margin:0 0 14px">\ud83d\udcde +91 ' + esc(CONFIG.phone) + '</p>' +
+      '<div class="acts"><a class="btn" href="tel:+91' + esc(CONFIG.phone) + '">Call</a>' +
+      '<a class="btn ok" target="_blank" rel="noopener" href="' + esc(wa(CONFIG.phone, 'Hi, I want to know more about ' + CONFIG.gym)) + '">WhatsApp</a></div></div></div></section>' +
+      '<footer class="foot"><div class="wrap"><span>\u00a9 ' + new Date().getFullYear() + ' ' + esc(CONFIG.gym) + '</span><button data-act="owner">Owner login</button></div></footer>';
+  }
+
+  function memberHtml(id) {
+    var m = memberById(id);
+    if (!m) {
+      return '<div class="wrap narrow" style="padding:40px 18px"><div class="card empty"><h3>Member not found</h3>' +
+        '<p>This page was not found on this device. Open it from the same phone or browser where you joined, or look up your number on the home page.</p>' +
+        '<button class="btn pri" data-act="home">Go to home</button></div></div>';
+    }
+    var i = info(m);
+    var big;
+    if (i.status === 'Active') big = '<div class="big">' + i.daysLeft + '</div><div>' + (i.daysLeft === 1 ? 'day' : 'days') + ' left</div>';
+    else if (i.status === 'Expired') big = '<div class="big t red">Expired</div><div>' + dd(-i.daysLeft) + ' ago</div>';
+    else if (i.status === 'Frozen') big = '<div class="big t">Frozen</div><div>Contact the gym to resume</div>';
+    else big = '<div class="big t">Payment pending</div><div>Pay to activate your plan</div>';
+
+    var pendHtml = '';
+    if (i.pend.length) {
+      pendHtml = '<div class="card"><h3>Payment due: ' + money(i.due) + '</h3><p class="sub">Pay by UPI or cash at the gym, or message us. Your plan starts once the gym marks it paid.</p>' +
+        '<div class="acts"><a class="btn ok" target="_blank" rel="noopener" href="' + esc(wa(CONFIG.phone, 'Hi, I am ' + m.name + ' (' + m.phone + '). I want to pay ' + money(i.due) + ' for my ' + i.pend[0].planName + ' plan.')) + '">Pay / confirm on WhatsApp</a>' +
+        '<a class="btn" href="tel:+91' + esc(CONFIG.phone) + '">Call gym</a></div></div>';
+    }
+    var renewHtml = '';
+    if (!i.pend.length && !m.frozen) {
+      renewHtml = '<div class="card"><h3>Renew your plan</h3><p class="sub">' + (i.status === 'Active' ? 'New plan starts on ' + fd(addDays(i.validTill, 1)) + '.' : 'New plan starts today.') + '</p>' +
+        '<div class="fld"><select id="renewPlan">' + planOpts() + '</select></div><button class="btn pri block" data-act="reqRenew" data-id="' + esc(m.id) + '">Request renewal</button></div>';
+    }
+    var pays = DB.payments.filter(function (p) { return p.memberId === m.id; }).sort(function (a, b) { return b.n - a.n; });
+    var hist = pays.length ? '<div class="tw"><table><thead><tr><th>PLAN</th><th>PERIOD</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>' +
+      pays.map(function (p) {
+        return '<tr><td>' + esc(p.planName) + '</td><td>' + (p.start ? fd(p.start) + ' - ' + fd(p.end) : '-') + '</td><td>' + money(p.amount) + '</td><td><span class="badge b-' + p.status + '">' + p.status + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="empty">No payments yet</div>';
+
+    return '<div class="wrap narrow stack" style="padding:22px 18px 40px">' +
+      '<div class="mcard"><small>' + esc(CONFIG.gym).toUpperCase() + ' \u2022 MEMBER</small><h2>' + esc(m.name) + '</h2><div style="color:var(--mut)">' + esc(i.planName) + '</div>' +
+      '<span class="badge b-' + i.status + '">' + i.status + '</span>' + big +
+      '<div class="g3"><div><span>Valid till</span><b>' + fd(i.validTill) + '</b></div><div><span>Member since</span><b>' + fd(m.joined) + '</b></div><div><span>Phone</span><b>' + esc(m.phone) + '</b></div></div></div>' +
+      pendHtml + renewHtml + '<div class="card"><h3>Payment history</h3>' + hist + '</div>' +
+      '<div class="acts"><a class="btn" href="tel:+91' + esc(CONFIG.phone) + '">Call gym</a><a class="btn" target="_blank" rel="noopener" href="' + esc(wa(CONFIG.phone, 'Hi, I am ' + m.name + ' (' + m.phone + ')')) + '">WhatsApp gym</a></div></div>';
+  }
+
+  function loginHtml() {
+    return '<div class="wrap narrow" style="padding:50px 18px"><div class="card"><h3>Owner login</h3><p class="sub">Enter your PIN to open the dashboard.</p>' +
+      '<form data-form="login" novalidate><div class="fld"><label>PIN</label><input name="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"></div>' +
+      '<button class="btn pri block" type="button" data-act="submitForm">Open dashboard</button></form></div></div>';
+  }
+
+  function boxHtml(key, label, val, clickable) {
+    if (!clickable) return '<div class="box static"><span>' + label + '</span><b>' + val + '</b></div>';
+    return '<button class="box' + (filter === key ? ' on' : '') + '" data-act="filter" data-f="' + key + '"><span>' + label + '</span><b>' + val + '</b></button>';
+  }
+
+  function tableHtml() {
+    var q = query.trim().toLowerCase();
+    var rows = allRows().filter(function (r) {
+      var i = r.i;
+      if (filter === 'active' && i.status !== 'Active') return false;
+      if (filter === 'expiring' && !(i.status === 'Active' && i.daysLeft <= CONFIG.expiringDays)) return false;
+      if (filter === 'expired' && i.status !== 'Expired') return false;
+      if (filter === 'due' && !(i.due > 0)) return false;
+      if (filter === 'new' && i.status !== 'New') return false;
+      if (q && (r.m.name.toLowerCase().indexOf(q) < 0 && r.m.phone.indexOf(q) < 0)) return false;
+      return true;
+    });
+    rows.sort(function (a, b) {
+      var x = a.i.daysLeft == null ? -9999 : a.i.daysLeft;
+      var y = b.i.daysLeft == null ? -9999 : b.i.daysLeft;
+      return x - y;
+    });
+    if (!rows.length) {
+      return '<div class="empty">' + (DB.members.length ? 'No members match this filter.' : 'No members yet. Add one, or load demo data to try the dashboard.') + '</div>';
+    }
+    return '<div class="tw"><table><thead><tr><th>MEMBER</th><th>PLAN</th><th>VALID TILL</th><th>STATUS</th><th>DUE</th><th></th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var m = r.m, i = r.i;
+        var acts = '';
+        if (i.pend.length) acts += '<button class="btn sm ok" data-act="pay" data-id="' + esc(i.pend[0].id) + '">\u2713 Paid</button>';
+        acts += '<button class="btn sm" data-act="renew" data-id="' + esc(m.id) + '">Renew</button>' +
+          '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(wa(m.phone, msgRemind(m))) + '">Remind</a>' +
+          '<button class="btn sm" data-act="profile" data-id="' + esc(m.id) + '">View</button>';
+        return '<tr><td><b>' + esc(m.name) + '</b><small>+91 ' + esc(m.phone) + '</small></td><td>' + esc(i.planName) + '</td>' +
+          '<td>' + fd(i.validTill) + '<small>' + dayText(i) + '</small></td><td><span class="badge b-' + i.status + '">' + i.status + '</span></td>' +
+          '<td>' + (i.due > 0 ? '<b style="color:var(--warn)">' + money(i.due) + '</b>' : '-') + '</td><td><div class="acts">' + acts + '</div></td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function adminHtml() {
+    var s = stats();
+    var allLabel = 'All (' + DB.members.length + ')';
+    return '<div class="wrap" style="padding-bottom:40px">' +
+      '<div class="bar"><h2>' + esc(CONFIG.gym) + ' - Owner</h2><div class="tools">' +
+      '<button class="btn pri sm" data-act="addMember">+ New member</button>' +
+      '<button class="btn sm" data-act="export">Export CSV</button><button class="btn sm" data-act="backup">Backup</button>' +
+      '<button class="btn sm" data-act="restore">Restore</button></div></div>' +
+      '<div class="boxes">' + boxHtml('all', 'All members', DB.members.length, true) + boxHtml('active', 'Active', s.active, true) +
+      boxHtml('expiring', 'Ending in ' + CONFIG.expiringDays + ' days', s.expiring, true) + boxHtml('expired', 'Expired', s.expired, true) +
+      boxHtml('due', 'Payment due', s.due, true) + boxHtml('new', 'New (unpaid)', s.fresh, true) +
+      boxHtml('x1', 'Pending amount', money(s.dueAmt), false) + boxHtml('x2', 'This month', money(s.month), false) + boxHtml('x3', 'Today', money(s.day), false) + '</div>' +
+      '<div class="admin"><div class="card"><div class="bar" style="margin-top:0"><h3>' + allLabel + '</h3><div style="width:min(240px,100%)"><input id="q" placeholder="Search name / number" value="' + esc(query) + '"></div></div>' +
+      '<div id="tbl">' + tableHtml() + '</div></div>' +
+      '<div class="stack"><div class="card"><h3>Daily report</h3><p class="sub">Send this summary to your own WhatsApp every morning.</p>' +
+      '<pre class="rep" id="rep">' + esc(reportText()) + '</pre><div class="acts">' +
+      '<a class="btn sm ok" target="_blank" rel="noopener" href="' + esc(wa(CONFIG.ownerPhone, reportText())) + '">Send to my WhatsApp</a>' +
+      '<button class="btn sm" data-act="copyReport">Copy</button></div></div>' +
+      '<div class="card"><h3>Tools</h3><p class="sub">Data is saved in this browser on this device.</p><div class="acts">' +
+      '<button class="btn sm" data-act="demo">Load demo data</button><button class="btn sm danger" data-act="clear">Delete all data</button></div></div></div></div></div>';
+  }
+
+  /* ===== modal ===== */
+  function modal(title, body) {
+    $('#modal').innerHTML = '<div class="ov"><div class="mod"><div class="mh"><h3>' + esc(title) + '</h3><button class="x" data-act="close" aria-label="Close">\u00d7</button></div>' + body + '</div></div>';
+  }
+  function closeModal() { $('#modal').innerHTML = ''; }
+  function success(title, text, link, label) {
+    modal(title, '<p style="margin:0 0 14px;color:var(--mut)">' + esc(text) + '</p><div class="acts">' +
+      (link ? '<a class="btn ok" target="_blank" rel="noopener" href="' + esc(link) + '">' + esc(label || 'Send on WhatsApp') + '</a>' : '') +
+      '<button class="btn" data-act="close">Done</button></div>');
+  }
+
+  function profileModal(id) {
+    var m = memberById(id);
+    if (!m) return;
+    var i = info(m);
+    var pays = DB.payments.filter(function (p) { return p.memberId === m.id; }).sort(function (a, b) { return b.n - a.n; });
+    var hist = pays.length ? '<div class="tw"><table><thead><tr><th>PLAN</th><th>PERIOD</th><th>AMT</th><th>STATUS</th></tr></thead><tbody>' +
+      pays.map(function (p) {
+        return '<tr><td>' + esc(p.planName) + '</td><td>' + (p.start ? fd(p.start) + ' - ' + fd(p.end) : '-') + '</td><td>' + money(p.amount) + '</td><td><span class="badge b-' + p.status + '">' + p.status + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="empty">No payments</div>';
+    modal(m.name,
+      '<p style="margin:0 0 4px"><span class="badge b-' + i.status + '">' + i.status + '</span> ' + esc(i.planName) + ' \u2022 valid till ' + fd(i.validTill) + ' (' + dayText(i) + ')</p>' +
+      '<p class="sub">+91 ' + esc(m.phone) + ' \u2022 ' + esc(m.gender || '') + (m.age ? ', ' + esc(m.age) + ' yrs' : '') + ' \u2022 ' + esc(m.goal || '') + ' \u2022 since ' + fd(m.joined) + '</p>' +
+      hist + '<div class="acts" style="margin-top:14px">' +
+      '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(wa(m.phone, msgRemind(m))) + '">Send reminder</a>' +
+      '<a class="btn sm" href="#m=' + esc(m.id) + '">Open member page</a>' +
+      '<button class="btn sm" data-act="copyLink" data-id="' + esc(m.id) + '">Copy link</button>' +
+      '<button class="btn sm" data-act="freeze" data-id="' + esc(m.id) + '">' + (m.frozen ? 'Unfreeze' : 'Freeze') + '</button>' +
+      '<button class="btn sm danger" data-act="delete" data-id="' + esc(m.id) + '">Delete</button></div>');
+  }
+
+  function payModal(pid) {
+    var p = paymentById(pid);
+    if (!p) return;
+    var m = memberById(p.memberId);
+    modal('Mark as paid', '<p class="sub">' + esc(m ? m.name : '') + ' \u2022 ' + esc(p.planName) + '</p>' +
+      '<form data-form="pay" novalidate><input type="hidden" name="pid" value="' + esc(p.id) + '">' +
+      '<div class="row2"><div class="fld"><label>Amount received</label><input name="amt" type="number" min="0" inputmode="numeric" value="' + p.amount + '"></div>' +
+      '<div class="fld"><label>Mode</label><select name="mode"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></div></div>' +
+      '<button class="btn ok block" type="button" data-act="submitForm">\u2713 Confirm paid</button></form>');
+  }
+
+  function renewModal(mid) {
+    var m = memberById(mid);
+    if (!m) return;
+    var i = info(m);
+    var from = i.validTill && i.validTill >= today() ? addDays(i.validTill, 1) : today();
+    modal('Renew - ' + m.name, '<p class="sub">New period starts ' + fd(from) + '.</p>' +
+      '<form data-form="renew" novalidate><input type="hidden" name="mid" value="' + esc(m.id) + '">' +
+      '<div class="fld"><label>Plan</label><select name="fplan" data-total="1">' + planOpts() + '</select></div>' +
+      '<div class="row2"><div class="fld"><label>Payment</label><select name="fstatus"><option>Paid</option><option>Pending</option></select></div>' +
+      '<div class="fld"><label>Mode</label><select name="fmode"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></div></div>' +
+      '<div class="total" data-totalbox></div><button class="btn pri block" type="button" data-act="submitForm">Renew</button></form>');
+    updateTotals();
+  }
+
+  function updateTotals() {
+    var forms = document.querySelectorAll('form');
+    for (var k = 0; k < forms.length; k++) {
+      var f = forms[k], box = f.querySelector('[data-totalbox]');
+      if (!box) continue;
+      var sel = f.elements['fplan'];
+      if (!sel) continue;
+      var plan = planById(sel.value);
+      var feeEl = f.elements['ffee'];
+      var kind = f.getAttribute('data-form');
+      var fee = kind === 'renew' ? false : (feeEl ? feeEl.checked : true);
+      var total = plan.price + (fee ? CONFIG.joiningFee : 0);
+      box.textContent = 'Total ' + money(total) + ' (plan ' + money(plan.price) + (fee ? ' + joining ' + money(CONFIG.joiningFee) : '') + ') \u2022 ' + plan.days + ' days';
+    }
+  }
+
+  /* ===== form handlers ===== */
+  function doJoin(f, admin) {
+    var e = f.elements;
+    var name = e['fname'].value.trim();
+    var phone = cleanPhone(e['fphone'].value);
+    var age = e['fage'].value.trim();
+    if (name.length < 2) { toast('Please enter the full name'); return; }
+    if (!validPhone(phone)) { toast('Enter a valid 10-digit mobile number'); return; }
+    if (age && (+age < 10 || +age > 90)) { toast('Enter a valid age'); return; }
+    var ex = findByPhone(phone);
+    if (ex) {
+      if (admin) { toast('Already a member: ' + ex.name); return; }
+      remember(ex.id);
+      toast('You are already registered. Opening your page.');
+      nav('#m=' + ex.id);
+      return;
+    }
+    var plan = planById(e['fplan'].value);
+    var start = e['fstart'].value || today();
+    var feeEl = e['ffee'];
+    var fee = feeEl ? feeEl.checked : true;
+    var amount = plan.price + (fee ? CONFIG.joiningFee : 0);
+    var m = newMember({ name: name, phone: phone, gender: e['fgender'].value, age: age, goal: e['fgoal'].value, joined: start < today() ? start : today() });
+    var p = newPayment(m.id, plan, start, amount);
+    if (admin && e['fstatus'].value === 'Paid') {
+      settle(p, e['fmode'].value, amount);
+      if (p.date && start < today()) p.date = today();
+    }
+    save();
+    if (admin) {
+      render();
+      if (p.status === 'Paid') success('Member added', m.name + ' is active till ' + fd(p.end) + '.', wa(m.phone, msgWelcome(m, p) + ' ' + msgReceipt(m, p)), 'Send welcome + receipt');
+      else success('Member added', m.name + ' added with payment pending (' + money(amount) + ').', wa(m.phone, msgWelcome(m, p)), 'Send welcome message');
+    } else {
+      remember(m.id);
+      toast('Welcome to ' + CONFIG.gym + '!');
+      nav('#m=' + m.id);
+    }
+  }
+
+  function onSubmit(ev) {
+    var f = ev.target;
+    if (!f.getAttribute || !f.getAttribute('data-form')) return;
+    ev.preventDefault();
+    handleForm(f);
+  }
+  function handleForm(f) {
+    var kind = f.getAttribute('data-form');
+    var e = f.elements;
+    if (kind === 'join') return doJoin(f, false);
+    if (kind === 'adminadd') return doJoin(f, true);
+    if (kind === 'lookup') {
+      var ph = cleanPhone(e['fphone'].value);
+      var m = validPhone(ph) ? findByPhone(ph) : null;
+      if (!m) { toast('No member found with this number on this device'); return; }
+      remember(m.id);
+      nav('#m=' + m.id);
+      return;
+    }
+    if (kind === 'login') {
+      if (e['pin'].value.trim() === CONFIG.adminPin) {
+        isAdmin = true;
+        try { sessionStorage.setItem('uf_admin', '1'); } catch (x) { /* ignore */ }
+        render();
+      } else { toast('Wrong PIN'); }
+      return;
+    }
+    if (kind === 'pay') {
+      var p = paymentById(e['pid'].value);
+      if (!p) return;
+      var amt = Number(e['amt'].value);
+      if (!(amt >= 0)) { toast('Enter a valid amount'); return; }
+      settle(p, e['mode'].value, amt);
+      save();
+      render();
+      var mm = memberById(p.memberId);
+      success('Marked as paid', (mm ? mm.name : '') + ' is valid till ' + fd(p.end) + '.', mm ? wa(mm.phone, msgReceipt(mm, p)) : '', 'Send receipt on WhatsApp');
+      return;
+    }
+    if (kind === 'renew') {
+      var mem = memberById(e['mid'].value);
+      if (!mem) return;
+      var plan = planById(e['fplan'].value);
+      var np = newPayment(mem.id, plan, today(), plan.price);
+      if (e['fstatus'].value === 'Paid') settle(np, e['fmode'].value, plan.price);
+      save();
+      render();
+      if (np.status === 'Paid') success('Renewed', mem.name + ' is valid till ' + fd(np.end) + '.', wa(mem.phone, msgReceipt(mem, np)), 'Send receipt on WhatsApp');
+      else success('Renewal added', 'Payment of ' + money(plan.price) + ' is pending.', wa(mem.phone, msgRemind(mem)), 'Send payment reminder');
+    }
+  }
+
+  /* ===== file helpers ===== */
+  function download(name, text, type) {
+    try {
+      var blob = new Blob([text], { type: type });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 500);
+    } catch (e) { toast('Download not supported here'); }
+  }
+  function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  function exportCsv() {
+    var lines = [['ID', 'Name', 'Phone', 'Gender', 'Age', 'Goal', 'Plan', 'Valid till', 'Status', 'Due'].map(csvCell).join(',')];
+    allRows().forEach(function (r) {
+      var m = r.m, i = r.i;
+      lines.push([m.id, m.name, m.phone, m.gender, m.age, m.goal, i.planName, i.validTill || '', i.status, i.due].map(csvCell).join(','));
+    });
+    download('ultra-fitness-members.csv', lines.join('\n'), 'text/csv');
+  }
+
+  /* ===== demo data ===== */
+  function seedDemo() {
+    var P = CONFIG.plans;
+    var demo = [
+      ['Rohit Sharma', '9811001000', 0, -29], ['Amit Verma', '9811001074', 0, -25], ['Pooja Patel', '9811001185', 1, -85],
+      ['Sneha Joshi', '9811001259', 1, -95], ['Arjun Rathore', '9811001296', 0, -33], ['Ritu Saxena', '9811001518', 0, -41],
+      ['Imran Khan', '9811001600', 0, -10], ['Kavita Nair', '9811001629', 0, 0, 'pending'], ['Rahul Verma', '9876543210', 1, 0, 'pending'],
+      ['Manish Tiwari', '9811001370', 2, -60], ['Anjali Rao', '9811001407', 3, -200]
+    ];
+    demo.forEach(function (d) {
+      if (findByPhone(d[1])) return;
+      var plan = P[Math.min(d[2], P.length - 1)];
+      var start = addDays(today(), d[3]);
+      var m = newMember({ name: d[0], phone: d[1], gender: 'Male', age: '', goal: 'General fitness', joined: start });
+      var p = newPayment(m.id, plan, start, plan.price + CONFIG.joiningFee);
+      if (d[4] !== 'pending') { settle(p, 'Cash', p.amount); p.date = start <= today() ? start : today(); }
+    });
+    save();
+    render();
+    toast('Demo data loaded');
+  }
+
+  /* ===== events ===== */
+  function onClick(ev) {
+    var t = ev.target;
+    if (t.classList && t.classList.contains('ov')) { closeModal(); return; }
+    var an = t.closest ? t.closest('a[href^="#"]') : null;
+    if (an && !an.getAttribute('data-act')) { ev.preventDefault(); closeModal(); nav(an.getAttribute('href')); return; }
+    var el = t.closest ? t.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    var id = el.getAttribute('data-id');
+    switch (act) {
+      case 'home': pendingScroll = null; nav('#home'); window.scrollTo(0, 0); break;
+      case 'go': go(el.getAttribute('data-to')); break;
+      case 'owner': nav('#admin'); break;
+      case 'submitForm': var sf = el.closest('form'); if (sf) handleForm(sf); break;
+      case 'pick':
+        go('join');
+        var sel = document.querySelector('form[data-form="join"] [name="fplan"]');
+        if (sel) { sel.value = el.getAttribute('data-plan'); updateTotals(); }
+        break;
+      case 'close': closeModal(); break;
+      case 'logout':
+        isAdmin = false;
+        try { sessionStorage.removeItem('uf_admin'); } catch (x) { /* ignore */ }
+        render();
+        break;
+      case 'filter': filter = el.getAttribute('data-f'); render(); break;
+      case 'addMember': modal('New member', joinForm(true)); updateTotals(); break;
+      case 'pay': payModal(id); break;
+      case 'renew': renewModal(id); break;
+      case 'profile': profileModal(id); break;
+      case 'reqRenew':
+        var m = memberById(id), s = $('#renewPlan');
+        if (m && s) {
+          var plan = planById(s.value);
+          newPayment(m.id, plan, today(), plan.price);
+          save();
+          render();
+          toast('Renewal requested. Pay at the gym or on WhatsApp.');
+        }
+        break;
+      case 'freeze':
+        var fm = memberById(id);
+        if (fm) { fm.frozen = !fm.frozen; save(); render(); profileModal(id); }
+        break;
+      case 'delete':
+        if (window.confirm('Delete this member and all their payments?')) {
+          DB.members = DB.members.filter(function (x) { return x.id !== id; });
+          DB.payments = DB.payments.filter(function (x) { return x.memberId !== id; });
+          save(); closeModal(); render(); toast('Member deleted');
+        }
+        break;
+      case 'copyLink':
+        var cm = memberById(id);
+        if (cm) copyText(memberLink(cm), 'Link copied');
+        break;
+      case 'copyReport': copyText(reportText(), 'Report copied'); break;
+      case 'demo': seedDemo(); break;
+      case 'clear':
+        if (window.confirm('Delete ALL members and payments? This cannot be undone.')) {
+          DB = { members: [], payments: [], seq: 1 };
+          save(); render(); toast('All data deleted');
+        }
+        break;
+      case 'export': exportCsv(); break;
+      case 'backup': download('ultra-fitness-backup.json', JSON.stringify(DB), 'application/json'); break;
+      case 'restore': $('#rf').click(); break;
+    }
+  }
+
+  function copyText(text, msg) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(msg);
+      } catch (e) { toast('Copy not supported here'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback);
+    } else { fallback(); }
+  }
+
+  document.addEventListener('click', onClick);
+  document.addEventListener('submit', onSubmit);
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.id === 'rf') {
+      var file = t.files && t.files[0];
+      if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var d = JSON.parse(rd.result);
+          if (!d || !Array.isArray(d.members) || !Array.isArray(d.payments)) throw new Error('bad');
+          d.seq = Number(d.seq) || (d.members.length + d.payments.length + 1);
+          DB = d; save(); render(); toast('Backup restored');
+        } catch (e) { toast('Invalid backup file'); }
+        t.value = '';
+      };
+      rd.readAsText(file);
+      return;
+    }
+    if (t.hasAttribute && t.hasAttribute('data-total')) updateTotals();
+  });
+  document.addEventListener('input', function (ev) {
+    if (ev.target.id === 'q') {
+      query = ev.target.value;
+      var tb = $('#tbl');
+      if (tb) tb.innerHTML = tableHtml();
+    }
+  });
+  window.addEventListener('hashchange', function () { cur = location.hash || ''; closeModal(); render(); });
+  document.addEventListener('keydown', function (ev) {
+    var t = ev.target;
+    if (ev.key !== 'Enter' || !t || t.tagName !== 'INPUT' || !t.form || !t.form.getAttribute('data-form')) return;
+    ev.preventDefault();
+    handleForm(t.form);
+  });
+
+  /* ===== render ===== */
+  function render() {
+    var r = route();
+    renderHeader(r);
+    var app = $('#app');
+    if (r.t === 'admin') app.innerHTML = isAdmin ? adminHtml() : loginHtml();
+    else if (r.t === 'member') app.innerHTML = memberHtml(r.id);
+    else app.innerHTML = homeHtml();
+    updateTotals();
+    if (r.key !== lastKey) {
+      lastKey = r.key;
+      if (!pendingScroll) window.scrollTo(0, 0);
+    }
+    if (pendingScroll) setTimeout(scrollToPending, 30);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
